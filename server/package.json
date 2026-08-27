@@ -1,7 +1,7 @@
 {
-  "name": "storyloom-api",
+  "name": "storyloom-api-v1",
   "version": "1.0.0",
-  "description": "cms back-end",
+  "description": "medium clone cms using node.js and express.js",
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
