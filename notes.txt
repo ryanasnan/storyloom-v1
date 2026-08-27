@@ -1,0 +1,75 @@
+untuk mongodb
+intel@intel-latitude7400:~/Projects$ 
+docker run --rm --name mongo-mern -p 27017:27017 -v mongo-data:/data/db  mongo:7.0.40-jammy 
+
+============================================
+
+node.js + express.js
+npm init
+
+{
+  "name": "storyloom-api-v1",
+  "version": "1.0.0",
+  "description": "medium clone cms using node.js and express.js",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryanasnan/storyloom-v1.git"
+  },
+  "keywords": [
+    "node.js",
+    "express.js",
+    "mongodb"
+  ],
+  "author": "ryan asnan",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ryanasnan/storyloom-v1/issues"
+  },
+  "homepage": "https://github.com/ryanasnan/storyloom-v1#readme"
+}
+
+--------------------------
+
+react
+npm create vite@latest . -- --template react
+
+
+npm install react-router-dom axios
+
+remove App.jsx dan App.css
+
+{
+  "name": "client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "vite": "^8.2.0"
+  }
+}
+
+
+
+
