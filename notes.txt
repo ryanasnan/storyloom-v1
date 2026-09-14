@@ -37,7 +37,6 @@ npm init
 react
 npm create vite@latest . -- --template react
 
-
 npm install react-router-dom axios
 
 remove App.jsx dan App.css
@@ -71,5 +70,55 @@ remove App.jsx dan App.css
 }
 
 
+*******************
+
+di project react sebelumnya ada serviceworker.js
+
+Apa itu Service Worker
+
+Service Worker itu script JavaScript yang jalan di background, terpisah dari thread utama halaman web, dan punya kemampuan spesial:
+
+Intercept network request — dia bisa "nyegat" setiap request yang browser kirim (fetch gambar, CSS, JS, API call, dll) sebelum beneran nyampe ke server
+Cache management — karena bisa intercept, dia bisa nyimpen response ke cache lokal, terus kalau ada request yang sama lagi, dia bisa langsung jawab dari cache tanpa perlu ke server
+Tetap jalan meski tab ditutup — beda dari script biasa yang mati kalau tab/browser ditutup, service worker punya lifecycle sendiri yang dikelola browser
+
+*******************
+
+adanya StrictMode itu untuk development, karena react v18 keatas itu memanggil useEffect 2 kali
+Apa yang dilakukan StrictMode
+
+StrictMode itu bukan komponen visual — dia nggak render UI apapun. Dia cuma "nyalain" pengecekan ekstra buat semua komponen di dalamnya, khusus waktu development. Beberapa hal yang dilakukan:
+
+1. Double-invoking function tertentu
+React (terutama versi 18+) sengaja memanggil dua kali beberapa hal, seperti:
+
+Body dari component function
+useState, useMemo, useReducer initializer
+useEffect (mount → unmount → mount lagi)
+
+Ini bukan bug, tapi disengaja — supaya kamu ketahuan kalau ada side effect yang seharusnya nggak ada di tempat yang harusnya "pure" (murni, tanpa efek samping). Contoh: kalau di body komponen kamu nulis kode yang langsung modify variable luar atau fetch data tanpa useEffect, StrictMode bakal bikin efek itu kejalan dua kali — jadi ketahuan ada yang salah, karena idealnya render function itu harus predictable/pure.
+
+2. Deteksi legacy API yang deprecated
+StrictMode kasih warning di console kalau kamu masih pakai API lama yang bakal dihapus, misal:
+
+findDOMNode (deprecated)
+Legacy context API (childContextTypes, dll — jarang dipakai lagi sekarang)
 
 
+*******************
+
+Import tanpa dipakai langsung, misal import 'bootstrap';
+
+Ini beda konteks dengan import biasa yang assign ke variable (misal import App from './App' terus nggak dipakai — itu baru masalah/warning ESLint "unused variable").
+
+import 'bootstrap'; (tanpa assign ke apapun) disebut side-effect import. Ini memang sengaja dan valid, karena:
+
+Tujuannya bukan ambil value/variable dari module itu, tapi menjalankan efek samping dari proses loading module tersebut. Untuk kasus bootstrap:
+
+Package bootstrap (versi JS-nya) biasanya punya file CSS bawaan yang otomatis ke-load/ke-inject ke halaman begitu module-nya diimport
+Jadi walau kamu nggak manggil Bootstrap.something() di kode kamu, cukup dengan nge-import, efek sampingnya (CSS Bootstrap ke-apply ke seluruh halaman) tetap jalan
+Kenapa ini nggak kena warning ESLint "unused import"
+
+ESLint cukup pintar bedain ini — rule no-unused-vars biasanya cuma nyalain warning kalau kamu import sesuatu terus assign ke variable tapi variable itu nggak dipakai (misal import _ from 'lodash' tapi _ nggak pernah dipanggil). Untuk bare import (import 'package'; tanpa assign), ESLint nganggep itu disengaja untuk side-effect, jadi nggak di-flag sebagai error/warning.
+
+Kesimpulan: import 'bootstrap'; di main.jsx itu valid dan aman — ini pola umum buat CSS reset/framework yang butuh diinject secara global sekali di entry point, sebelum komponen lain dirender.
